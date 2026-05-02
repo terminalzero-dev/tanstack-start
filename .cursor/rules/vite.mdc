@@ -1,0 +1,48 @@
+---
+description: Project toolchain and development workflow rules for this TanStack Start application.
+globs:
+alwaysApply: true
+---
+
+# Toolchain & Workflow
+
+This is a TanStack Start (React 19) full-stack app with Tailwind CSS 4, built by Vite 8 and deployed to Cloudflare Workers.
+
+## Package Manager
+
+- Use **Bun** (`bun add`, `bun install`, `bun run`). Never use npm/yarn/pnpm.
+
+## Development
+
+- Dev server: `bun run dev` (port 7483)
+- Build: `bun run build` (runs check first)
+- Test: `bun run test` (Vitest)
+- Lint + Format: `bun run check` (oxlint --fix && oxfmt)
+
+## Routing
+
+- File-based routing via `@tanstack/router-plugin`.
+- Add routes as `.tsx` files in `src/routes/`, export `Route` via `createFileRoute('/<path>')`.
+- `src/routeTree.gen.ts` is auto-generated — never edit manually.
+
+## Imports
+
+- Path alias: `#/*` maps to `./src/*`. Use `#/components/Foo` pattern.
+
+## Styling
+
+- Tailwind CSS v4 utility classes.
+- Design tokens defined as CSS custom properties in `src/styles.css`.
+- Theme: light/dark/auto, stored in `localStorage('theme')`, applied via class on `<html>`.
+
+## Deployment
+
+- Target: Cloudflare Workers.
+- SSR handled by `@cloudflare/vite-plugin` with `viteEnvironment: { name: 'ssr' }`.
+- Deploy command: `bun run deploy` (build + wrangler deploy).
+
+## Code Quality
+
+- TypeScript strict mode, no `any`.
+- Oxlint for linting, Oxfmt for formatting.
+- Husky + lint-staged runs oxlint + oxfmt on every commit.
